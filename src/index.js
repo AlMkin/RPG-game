@@ -1,10 +1,10 @@
-const characters = [
-  { name: 'мечник', health: 10 },
-  { name: 'маг', health: 100 },
-  { name: 'маг', health: 0 },
-  { name: 'лучник', health: 0 },
-];
+import './css/style.css';
+import play from './js/game';
 
-const alive = characters.filter((character) => character.health > 0);
+const playerList = document.querySelector('#players');
 
-export default alive;
+play().forEach((player) => {
+  const item = document.createElement('li');
+  item.textContent = player.name;
+  playerList.append(item);
+});

@@ -1,18 +1,23 @@
 {
   "name": "RPG-game",
   "version": "1.0.0",
+  "description": "Учебная RPG-игра на модулях ES с сборкой через webpack",
   "main": "index.js",
   "scripts": {
-    "build": "babel src -d dist",
-    "lint": "eslint ."
+    "test": "",
+    "build": "webpack --mode production",
+    "build:babel": "babel src -d dist-babel",
+    "lint": "eslint .",
+    "start": "http-server dist -a 127.0.0.1 -c-1"
   },
   "keywords": [
     "rpg",
-    "game"
+    "game",
+    "es-modules",
+    "webpack"
   ],
   "author": "AlMkin",
   "license": "ISC",
-  "description": "Учебный проект ролевой игры",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AlMkin/RPG-game.git"
@@ -24,9 +29,16 @@
     "@babel/preset-env": "^7.29.17",
     "@eslint/eslintrc": "^2.1.4",
     "@eslint/js": "^8.57.1",
+    "babel-loader": "^9.2.1",
+    "css-loader": "^7.1.5",
     "eslint": "^8.57.1",
     "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-plugin-import": "^2.32.0"
+    "eslint-plugin-import": "^2.32.0",
+    "html-webpack-plugin": "^5.6.8",
+    "http-server": "^14.1.1",
+    "mini-css-extract-plugin": "^2.10.2",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^6.0.1"
   },
   "dependencies": {
     "core-js": "^3.51.0"
