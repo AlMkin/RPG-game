@@ -2,9 +2,24 @@ import Player from './Player';
 import Staff from './Staff';
 
 class Mage extends Player {
-  constructor(name) {
-    super(name);
+  constructor(position, name) {
+    super(position, name);
+    this.life = 70;
+    this.magic = 100;
+    this.initMagic = this.magic;
+    this.attack = 5;
+    this.agility = 8;
+    this.description = 'Маг';
     this.weapon = new Staff();
+  }
+
+  takeDamage(damage) {
+    if (this.magic > this.initMagic / 2) {
+      this.magic -= 12;
+      super.takeDamage(damage / 2);
+    } else {
+      super.takeDamage(damage);
+    }
   }
 }
 
