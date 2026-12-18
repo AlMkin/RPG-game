@@ -1,19 +1,22 @@
-import Warrior from './Warrior';
-import Archer from './Archer';
-import Mage from './Mage';
-import Dwarf from './Dwarf';
-import Crossbowman from './Crossbowman';
-import Demiurge from './Demiurge';
+function play(players) {
+  let survivors = players.filter((player) => !player.isDead());
 
-function play() {
-  return [
-    new Warrior('Алёша Попович'),
-    new Archer('Леголас'),
-    new Mage('Гендальф'),
-    new Dwarf('Торин'),
-    new Crossbowman('Бард'),
-    new Demiurge('Саурон'),
-  ];
+  while (survivors.length > 1) {
+    for (const player of survivors) {
+      if (!player.isDead()) {
+        player.turn(survivors);
+      }
+    }
+
+    survivors = survivors.filter((player) => !player.isDead());
+  }
+
+  const [winner] = survivors;
+  if (winner) {
+    console.log(`Победитель: ${winner.name}.`);
+  }
+
+  return winner;
 }
 
 export default play;

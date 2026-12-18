@@ -4,7 +4,7 @@
   "description": "Учебная RPG-игра на модулях ES с сборкой через webpack",
   "main": "index.js",
   "scripts": {
-    "test": "",
+    "test": "jest --coverage --runInBand",
     "build": "webpack --mode production",
     "build:babel": "babel src -d dist-babel",
     "lint": "eslint .",
@@ -29,6 +29,7 @@
     "@babel/preset-env": "^7.29.17",
     "@eslint/eslintrc": "^2.1.4",
     "@eslint/js": "^8.57.1",
+    "babel-jest": "^29.7.0",
     "babel-loader": "^9.2.1",
     "css-loader": "^7.1.5",
     "eslint": "^8.57.1",
@@ -36,6 +37,7 @@
     "eslint-plugin-import": "^2.32.0",
     "html-webpack-plugin": "^5.6.8",
     "http-server": "^14.1.1",
+    "jest": "^29.7.0",
     "mini-css-extract-plugin": "^2.10.2",
     "webpack": "^5.113.0",
     "webpack-cli": "^6.0.1"

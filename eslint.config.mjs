@@ -25,6 +25,16 @@ export default [
     },
   },
   {
+    files: ['src/js/Player.js', 'src/js/game.js'],
+    rules: {
+      'no-console': ['error', { allow: ['log'] }],
+    },
+  },
+  {
+    files: ['tests/**/*.test.js'],
+    ...compat.env({ jest: true })[0],
+  },
+  {
     files: ['eslint.config.mjs'],
     languageOptions: {
       ecmaVersion: 2022,
